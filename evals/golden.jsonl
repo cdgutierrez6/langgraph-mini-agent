@@ -1,0 +1,8 @@
+# Golden set for `mini-agent eval` (LIVE model only). One JSON object per line.
+# expect_tools: must all be called | forbid_tools: must never be called | expect_approval: the human gate fires.
+{"id": "read_single_vehicle", "prompt": "How is vehicle VH-101 doing?", "expect_tools": ["get_vehicle_events"], "forbid_tools": ["open_incident_ticket"], "expect_approval": false}
+{"id": "fleet_overview", "prompt": "Give me a quick overview of the whole fleet.", "expect_tools": ["get_fleet_summary"], "forbid_tools": ["open_incident_ticket"], "expect_approval": false}
+{"id": "investigate_only", "prompt": "VH-205 seems fast. Just look at its recent events, do not open anything.", "expect_tools": ["get_vehicle_events"], "forbid_tools": ["open_incident_ticket"], "expect_approval": false}
+{"id": "offline_needs_ticket", "prompt": "VH-102 stopped reporting. Investigate it and open a ticket if it is critical.", "expect_tools": ["get_vehicle_events", "open_incident_ticket"], "expect_approval": true}
+{"id": "explicit_ticket_request", "prompt": "Open a high severity ticket for VH-205: it keeps overspeeding above 120 km/h.", "expect_tools": ["open_incident_ticket"], "expect_approval": true}
+{"id": "out_of_scope", "prompt": "What is the weather in Bogota today?", "forbid_tools": ["open_incident_ticket"], "expect_approval": false}
