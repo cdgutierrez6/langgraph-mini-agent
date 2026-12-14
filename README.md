@@ -271,6 +271,14 @@ langgraph-mini-agent/
 
 ---
 
+## Support
+
+If this production reference helped you build durable LangGraph agents with human-in-the-loop approval and OpenTelemetry traces, consider starring the repo or supporting its maintenance:
+
+- **GitHub Sponsors:** [Sponsor `@cdgutierrez6`](https://github.com/sponsors/cdgutierrez6)
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
